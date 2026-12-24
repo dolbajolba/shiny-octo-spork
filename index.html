@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today's Date</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="sun parallax-layer" data-depth="0.35"></div>
+    <div class="cloud cloud-one parallax-layer" data-depth="0.55"></div>
+    <div class="cloud cloud-two parallax-layer" data-depth="0.4"></div>
+    <div class="wind parallax-layer" data-depth="0.2"></div>
+    <div class="wind wind-two parallax-layer" data-depth="0.25"></div>
+    <svg class="bird parallax-layer" data-depth="0.7" viewBox="0 0 120 65" aria-hidden="true">
+      <path d="M8 48 C17 50 28 53 39 51 C48 50 55 53 64 56 C74 60 84 56 95 50 C103 46 111 42 111 37 C111 33 105 31 98 32 L83 34 C85 27 92 21 99 16 C104 12 100 7 94 3 L88 1 C82 10 77 19 78 30 C72 35 69 42 70 50 C66 43 65 34 63 27 C60 18 44 14 32 9 C22 5 13 3 8 2 C9 15 16 27 29 34 C28 41 32 47 39 51 C28 51 18 49 8 46 Z" />
+      <circle cx="95" cy="39" r="1.8" />
+      <path class="bird-beak" d="M108 38 H118" />
+    </svg>
+    <svg class="bird bird-two parallax-layer" data-depth="0.6" viewBox="0 0 120 65" aria-hidden="true">
+      <path d="M8 48 C17 50 28 53 39 51 C48 50 55 53 64 56 C74 60 84 56 95 50 C103 46 111 42 111 37 C111 33 105 31 98 32 L83 34 C85 27 92 21 99 16 C104 12 100 7 94 3 L88 1 C82 10 77 19 78 30 C72 35 69 42 70 50 C66 43 65 34 63 27 C60 18 44 14 32 9 C22 5 13 3 8 2 C9 15 16 27 29 34 C28 41 32 47 39 51 C28 51 18 49 8 46 Z" />
+      <circle cx="95" cy="39" r="1.8" />
+      <path class="bird-beak" d="M108 38 H118" />
+    </svg>
+    <svg class="bird bird-three parallax-layer" data-depth="0.5" viewBox="0 0 120 65" aria-hidden="true">
+      <path d="M8 48 C17 50 28 53 39 51 C48 50 55 53 64 56 C74 60 84 56 95 50 C103 46 111 42 111 37 C111 33 105 31 98 32 L83 34 C85 27 92 21 99 16 C104 12 100 7 94 3 L88 1 C82 10 77 19 78 30 C72 35 69 42 70 50 C66 43 65 34 63 27 C60 18 44 14 32 9 C22 5 13 3 8 2 C9 15 16 27 29 34 C28 41 32 47 39 51 C28 51 18 49 8 46 Z" />
+      <circle cx="95" cy="39" r="1.8" />
+      <path class="bird-beak" d="M108 38 H118" />
+    </svg>
+    <div class="hill hill-back parallax-layer" data-depth="0.45"></div>
+    <div class="hill hill-front parallax-layer" data-depth="0.8"></div>
+    <div class="flower flower-one"></div>
+    <div class="flower flower-two"></div>
+    <div class="grass"></div>
+  </div>
+
+  <main class="container">
+    <h1 class="title">What is today's date?</h1>
+    <p class="subtitle">Click the button to see the current date.</p>
+    <button class="cta-button" id="show-date" type="button">Show date</button>
+    <p class="date-box" id="date-output" aria-live="polite"></p>
+    <button class="reset-button" id="reset-page" type="button" hidden>Hide date &amp; reset</button>
+  </main>
+
+  <script>
+    const showDateButton = document.getElementById("show-date");
+    const dateOutput = document.getElementById("date-output");
+    const resetButton = document.getElementById("reset-page");
+    const parallaxLayers = document.querySelectorAll(".parallax-layer");
+
+    showDateButton.addEventListener("click", () => {
+      dateOutput.textContent = new Date().toLocaleDateString();
+      resetButton.hidden = false;
+    });
+
+    resetButton.addEventListener("click", () => {
+      window.location.reload();
+    });
+
+    if (window.matchMedia("(pointer: fine)").matches) {
+      window.addEventListener("pointermove", (event) => {
+        const x = (event.clientX / window.innerWidth - 0.5) * 2;
+        const y = (event.clientY / window.innerHeight - 0.5) * 2;
+        document.body.classList.add("parallax-active");
+
+        parallaxLayers.forEach((layer) => {
+          const depth = Number(layer.dataset.depth);
+          layer.style.setProperty("--parallax-x", `${-x * depth * 12}px`);
+          layer.style.setProperty("--parallax-y", `${-y * depth * 8}px`);
+        });
+      });
+      window.addEventListener("pointerleave", () => {
+        document.body.classList.remove("parallax-active");
+        parallaxLayers.forEach((layer) => {
+          layer.style.setProperty("--parallax-x", "0px");
+          layer.style.setProperty("--parallax-y", "0px");
+        });
+      });
+    }
+  </script>
+</body>
+</html>
